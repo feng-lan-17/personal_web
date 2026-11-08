@@ -1,0 +1,53 @@
+/* Collection uses the same paper, typography and quiet rules as the gallery. */
+.home-shelf{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:var(--grid-gap);align-items:start}
+.featured-book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,3vw,48px);align-items:center;min-width:0;padding:28px 0;border-block:1px solid var(--line);color:var(--ink)}
+.featured-plate{position:relative;display:block;width:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:3px;background:var(--paper-2);overflow:hidden}
+.featured-plate img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
+.featured-era-chip,.novel-era{display:none}
+.featured-copy{min-width:0;padding:8px 0;color:var(--ink)}
+.featured-kicker{font:12px/1.8 var(--sans);color:var(--muted);margin:16px 0 8px;letter-spacing:.08em}
+.featured-copy h3{font-size:clamp(30px,3vw,44px);line-height:1.4;letter-spacing:.12em;margin:0 0 12px}
+.featured-author{font-size:12px;color:var(--blue);margin:0 0 20px}
+.featured-author:before,.novel-author:before{content:'著 / ';color:var(--muted)}
+.featured-note{font-size:14px;line-height:2;color:var(--ink-2);margin:0;max-width:42em}
+.featured-cta{display:inline-flex;gap:16px;align-items:center;min-height:44px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;margin-top:20px;font:13px var(--sans);color:var(--ink)}
+.featured-cta:hover{border-bottom-color:var(--accent);color:var(--blue)}
+.shelf-also{position:static;align-self:start;margin:0;padding:28px 0 0;border:0;border-top:1px solid var(--line);min-width:0}
+.shelf-also-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.shelf-also .collection-art,.shelf-also .collection-art.music-poster{aspect-ratio:1;min-height:0;margin-bottom:12px}
+.shelf-also .collection-caption strong{font-size:18px}
+.shelf-also .collection-note{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.collection-disclaimer{margin-top:20px}
+#featured-slot:empty{display:none}
+#featured-slot .featured-book{grid-template-columns:minmax(180px,280px) minmax(0,1fr);margin:12px 0 40px;border-top:0;padding:12px 0 32px;gap:clamp(28px,5vw,80px)}
+#featured-slot .featured-note{max-width:48em}
+#featured-slot .featured-plate img{max-height:340px}
+.collection-art{position:relative}
+.demo-stamp{position:absolute;top:10px;left:10px;z-index:1;padding:3px 7px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--muted);font:10px/1.5 var(--sans)}
+.collection-card.is-demo .collection-art img{opacity:.85}
+.collection-art.novel-cover{aspect-ratio:1;overflow:hidden;background:var(--paper-2)}
+.collection-art.novel-cover img{object-fit:contain;width:100%;height:100%}
+#collection-dialog.novel-dialog{width:min(960px,calc(100% - 40px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:0}
+#collection-dialog.novel-dialog #collection-detail{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+#collection-dialog.novel-dialog .novel-plate{display:block;width:100%;min-height:0;background:var(--paper-2);align-self:center}
+#collection-dialog.novel-dialog .novel-plate img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
+#collection-dialog.novel-dialog .collection-detail-copy{padding:44px 32px 28px;background:transparent}
+#collection-dialog.novel-dialog .collection-detail-copy h2{font-size:36px;margin:8px 0 16px;letter-spacing:.1em}
+.novel-kicker{font-size:12px;color:var(--muted);margin:12px 0 0}
+.novel-author{font-size:12px;color:var(--blue)}
+.novel-note{font-size:14px;line-height:2;color:var(--ink-2)}
+.novel-colophon,.novel-credit{font-size:11px;line-height:1.8;color:var(--muted)}
+.novel-colophon{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}
+.feeling{margin-top:24px;padding:16px 0 0;border-top:1px solid var(--line)}
+.feeling .eyebrow{display:block;margin-bottom:12px}
+.feeling p{font-size:13px;line-height:1.95;color:var(--ink-2);margin:8px 0}
+.feeling-empty p{font-size:12px;color:var(--muted)}
+.feeling-rating{display:flex;align-items:center;gap:12px}
+.feeling-stars{display:inline-flex;gap:4px}
+.feeling-stars span{width:11px;height:11px;background:var(--accent);clip-path:polygon(50% 0,62% 34%,98% 35%,69% 56%,79% 91%,50% 72%,21% 91%,31% 56%,2% 35%,38% 34%)}
+.feeling-stars .is-off{background:var(--line)}.feeling-score{font:11px var(--sans);color:var(--muted)}
+@media(max-width:1100px){.home-shelf{grid-template-columns:1fr}.shelf-also{padding-top:20px}.shelf-also-list{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-also .collection-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px}.shelf-also .collection-art{margin:0}}
+@media(max-width:720px){.featured-book{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}.featured-copy h3{font-size:30px}.featured-note{font-size:13px}.featured-copy .tags{margin-top:12px}.featured-cta{margin-top:12px}#featured-slot .featured-book{grid-template-columns:180px minmax(0,1fr);gap:28px}#collection-dialog.novel-dialog #collection-detail{grid-template-columns:1fr}#collection-dialog.novel-dialog .novel-plate img{height:auto;max-height:48vh}#collection-dialog.novel-dialog .collection-detail-copy{padding:28px 24px}#collection-dialog.novel-dialog .collection-detail-copy h2{font-size:30px}}
+@media(max-width:580px){.featured-book,#featured-slot .featured-book{grid-template-columns:1fr;gap:20px;padding-block:20px}.featured-plate{width:min(100%,260px);margin-inline:auto}.featured-plate img{max-height:300px}.featured-copy{padding:0}.featured-copy h3{font-size:30px}.featured-note{font-size:14px}.shelf-also-list{gap:20px}.shelf-also .collection-card{display:block}.shelf-also .collection-art{margin-bottom:12px}#collection-dialog.novel-dialog{width:calc(100% - 28px)}}
+/* Older generic dialog rules must not clip the complete book cover. */
+#collection-dialog.novel-dialog .novel-plate{max-height:none;overflow:visible}
